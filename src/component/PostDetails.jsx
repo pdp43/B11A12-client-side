@@ -15,6 +15,7 @@ const PostDetails = () => {
     useEffect(() => {
         axios.get(`http://localhost:3000/posts/${postId}`).then(res => setPost(res?.data));
         axios.get(`http://localhost:3000/comments/${postId}`).then(res => setComments(res?.data));
+       
     }, [postId]);
 
     const handleAddComment = async (e) => {
@@ -28,8 +29,12 @@ const PostDetails = () => {
             photo: user.photoURL,
             text: newComment.trim(),
             createdAt: new Date().toISOString(),
-            warning : 'no',
+            warning: 'no',
         };
+         const commentCount = parseInt(post?.commentsCount)
+        axios.put(`http://localhost:3000/posts/commentCount/${post?._id}`, {
+            commentsCount: commentCount + 1,
+        });
 
         try {
             const res = await axios.post(`http://localhost:3000/comments`, commentData);
@@ -48,60 +53,60 @@ const PostDetails = () => {
 
     return (
         <div className="py-16 bg-linear-to-bl from-violet-200 to-blue-300">
-        <div className="max-w-3xl mx-auto p-6 space-y-6 bg-gray-50 rounded-2xl shadow">
+            <div className="max-w-3xl mx-auto p-6 space-y-6 bg-gray-50 rounded-2xl shadow">
 
-            {/* Post Header */}
-            <div className="flex items-center gap-4">
-                <img src={post?.photo} className="w-12 h-12 rounded-full object-cover" alt="author" />
-                <div>
-                    <h1 className="text-2xl font-bold text-primary">{post.title}</h1>
-                    <p className="text-sm text-secondary">By {post.name} — {new Date(post.createdAt).toLocaleString()}</p>
-                </div>
-            </div>
-
-            <p className="text-gray-700">{post.description}</p>
-            <div className="text-sm text-blue-600">Tag: #{post.selectedTag}</div>
-
-            <hr />
-
-            {/* Comments */}
-            <h2 className="text-xl font-semibold text-green-600">Comments ({comments.length})</h2>
-            <div className="space-y-4">
-                {comments.map((c, index) => (
-                    <div key={index} className="flex gap-3 items-start bg-gray-100 p-3 rounded-lg">
-                        <img src={c.photo} className="w-10 h-10 rounded-full" alt="commenter" />
-                        <div>
-                            <div className="text-lg font-medium text-primary">{c.name} <span className="text-sm text-secondary">({c.email})</span></div>
-                            {
-                                c.warning!=='no' ? <p className="text-red-400 text-xs">***This comment has report warning from admin!!***</p> : ' '
-                            }
-                            <p className="text-gray-700 text-md">{c.text}</p>
-                            <div className="text-xs text-gray-400">{new Date(c.createdAt).toLocaleString()}</div>
-                        </div>
+                {/* Post Header */}
+                <div className="flex items-center gap-4">
+                    <img src={post?.photo} className="w-12 h-12 rounded-full object-cover" alt="author" />
+                    <div>
+                        <h1 className="text-2xl font-bold text-primary">{post.title}</h1>
+                        <p className="text-sm text-secondary">By {post.name} — {new Date(post.createdAt).toLocaleString()}</p>
                     </div>
-                ))}
-            </div>
+                </div>
 
-            {/* Comment Form */}
-            {user && (
-                <form onSubmit={handleAddComment} className="mt-6 space-y-2">
-                    <textarea
-                        className="w-full border p-2 rounded-lg text-gray-700 border-amber-400"
-                        rows="3"
-                        placeholder="Write a comment..."
-                        value={newComment}
-                        onChange={(e) => setNewComment(e.target.value)}
-                    />
-                    <button
-                        type="submit"
-                        className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
-                    >
-                        Post Comment
-                    </button>
-                </form>
-            )}
+                <p className="text-gray-700">{post.description}</p>
+                <div className="text-sm text-blue-600">Tag: #{post.selectedTag}</div>
+
+                <hr />
+
+                {/* Comments */}
+                <h2 className="text-xl font-semibold text-green-600">Comments ({comments.length})</h2>
+                <div className="space-y-4">
+                    {comments.map((c, index) => (
+                        <div key={index} className="flex gap-3 items-start bg-gray-100 p-3 rounded-lg">
+                            <img src={c.photo} className="w-10 h-10 rounded-full" alt="commenter" />
+                            <div>
+                                <div className="text-lg font-medium text-primary">{c.name} <span className="text-sm text-secondary">({c.email})</span></div>
+                                {
+                                    c.warning !== 'no' ? <p className="text-red-400 text-xs">***This comment has report warning from admin!!***</p> : ' '
+                                }
+                                <p className="text-gray-700 text-md">{c.text}</p>
+                                <div className="text-xs text-gray-400">{new Date(c.createdAt).toLocaleString()}</div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                {/* Comment Form */}
+                {user && (
+                    <form onSubmit={handleAddComment} className="mt-6 space-y-2">
+                        <textarea
+                            className="w-full border p-2 rounded-lg text-gray-700 border-amber-400"
+                            rows="3"
+                            placeholder="Write a comment..."
+                            value={newComment}
+                            onChange={(e) => setNewComment(e.target.value)}
+                        />
+                        <button
+                            type="submit"
+                            className="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600"
+                        >
+                            Post Comment
+                        </button>
+                    </form>
+                )}
+            </div>
         </div>
-    </div>
     );
 };
 
