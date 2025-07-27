@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import axios from 'axios';
+import { useNavigate } from 'react-router';
 
 
 const AllPosts = () => {
@@ -35,6 +36,11 @@ const AllPosts = () => {
   );
 
   const totalPages = Math.ceil(posts.length / postsPerPage);
+
+  const navigate = useNavigate();
+    const handleReadmore = (id)=>{
+    navigate(`/post/${id}`);
+  }
 
   return (
     <div className="bg-secondary bg-linear-to-bl from-amber-200 to-violet-300 ">
@@ -74,6 +80,7 @@ const AllPosts = () => {
               <span>👍 {post.upVote} | 👎 {post.downVote}</span>
               <span>Total Votes: {post.upVote - post.downVote}</span>
               <span>💬 {post.commentsCount}</span>
+              <button onClick={() => handleReadmore(post._id)} className='btn btn-md bg-blue-600 text-white'>Read more</button>
             </div>
           </div>
         ))}

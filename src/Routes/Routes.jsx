@@ -21,6 +21,7 @@ import CommentsPage from "../component/CommentsPage";
 import AdminUsers from "../component/AdminUsers";
 import EditPost from "../component/EditPost";
 import DashboardHome from "../component/DashboardHome";
+import PostDetails from "../component/PostDetails";
 
 
 export const router = createBrowserRouter([
@@ -50,6 +51,10 @@ export const router = createBrowserRouter([
           {
             path: "/membership",
             element: <PrivateRoute><Payment></Payment></PrivateRoute>
+          },
+          {
+            path: "/post/:postId",
+            element: <PrivateRoute><PostDetails></PostDetails></PrivateRoute>
           },
         ],
       },
