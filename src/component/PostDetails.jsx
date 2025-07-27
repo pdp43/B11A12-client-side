@@ -30,6 +30,7 @@ const PostDetails = () => {
             text: newComment.trim(),
             createdAt: new Date().toISOString(),
             warning: 'no',
+            reported:'no',
         };
          const commentCount = parseInt(post?.commentsCount)
         axios.put(`http://localhost:3000/posts/commentCount/${post?._id}`, {

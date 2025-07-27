@@ -82,7 +82,7 @@ export const router = createBrowserRouter([
             element : <MyPosts></MyPosts>
           },
           {
-            path : '/dashboard/comments/:id',
+            path : '/dashboard/comments/:postId',
             element : <CommentsPage></CommentsPage>
           },
           {

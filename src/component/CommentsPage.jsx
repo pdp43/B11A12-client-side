@@ -1,5 +1,7 @@
+import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
+import { toast } from 'react-toastify';
 
 const feedbackOptions = [
   'This comment is offensive',
@@ -9,40 +11,27 @@ const feedbackOptions = [
 
 const CommentsPage = () => {
   const { postId } = useParams();
-
   const [comments, setComments] = useState([]);
-  const [selectedFeedbacks, setSelectedFeedbacks] = useState({});
-  const [reported, setReported] = useState({});
   const [modalComment, setModalComment] = useState(null);
+  
 
   useEffect(() => {
-    // Dummy comment data (replace with real fetch)
-    setComments([
-      {
-        id: 'c1',
-        email: 'john@example.com',
-        comment: 'This post is amazing. Really helpful!',
-      },
-      {
-        id: 'c2',
-        email: 'jane@example.com',
-        comment: 'Please provide more examples next time.',
-      },
-      {
-        id: 'c3',
-        email: 'sam@example.com',
-        comment: 'You are wrong and stupid!',
-      },
-    ]);
+    axios.get(`http://localhost:3000/comments/${postId}`).then(res => setComments(res?.data));
   }, [postId]);
+  const handleReport = async(id) => {
+  try {
+    const response = await axios.put(`http://localhost:3000/comments/reported/${id}`, {
+      reported: "yes",
+    });
 
-  const handleFeedbackChange = (commentId, feedback) => {
-    setSelectedFeedbacks({ ...selectedFeedbacks, [commentId]: feedback });
-  };
-
-  const handleReport = (commentId) => {
-    setReported({ ...reported, [commentId]: true });
-  };
+    if (response?.data?.success) {
+      toast.success("Comment reported successfully!");
+    }
+  } catch (error) {
+    console.error("Error reporting comment:", error);
+    toast.error("Failed to report comment.");
+  }
+};
 
   return (
     <div className="max-w-5xl mx-auto p-6">
@@ -50,29 +39,27 @@ const CommentsPage = () => {
       <table className="w-full table-auto border shadow text-sm">
         <thead className="bg-gray-100">
           <tr>
-            <th className="p-2 text-left">Email</th>
-            <th className="p-2 text-left">Comment</th>
-            <th className="p-2 text-left">Feedback</th>
-            <th className="p-2 text-left">Report</th>
+            <th className="p-2 text-left text-primary">Email</th>
+            <th className="p-2 text-left text-primary">Comment</th>
+            <th className="p-2 text-left text-primary">Feedback</th>
+            <th className="p-2 text-left text-primary">Report</th>
           </tr>
         </thead>
         <tbody>
-          {comments.map((comment) => {
-            const isLong = comment.comment.length > 20;
+          {comments?.map((comment) => {
+            const isLong = comment?.text?.length > 20;
             const trimmedComment = isLong
-              ? comment.comment.slice(0, 20) + '...'
-              : comment.comment;
-            const feedback = selectedFeedbacks[comment.id] || '';
-            const isReported = reported[comment.id] || false;
+              ? comment?.text?.slice(0, 20) + '...'
+              : comment?.text;
 
             return (
-              <tr key={comment.id} className="border-t">
-                <td className="p-2">{comment.email}</td>
+              <tr key={comment._id} className="border-t">
+                <td className="p-2">{comment?.email}</td>
                 <td className="p-2">
                   {trimmedComment}
                   {isLong && (
                     <button
-                      onClick={() => setModalComment(comment.comment)}
+                      onClick={() => setModalComment(comment?.text)}
                       className="text-blue-600 text-xs ml-2 underline"
                     >
                       Read More
@@ -81,11 +68,8 @@ const CommentsPage = () => {
                 </td>
                 <td className="p-2">
                   <select
-                    value={feedback}
-                    onChange={(e) =>
-                      handleFeedbackChange(comment.id, e.target.value)
-                    }
-                    className="border rounded px-2 py-1 text-sm"
+                    
+                    className="border rounded px-2 py-1 text-sm bg-amber-200 text-primary"
                   >
                     <option value="">Select feedback</option>
                     {feedbackOptions.map((opt, idx) => (
@@ -97,15 +81,15 @@ const CommentsPage = () => {
                 </td>
                 <td className="p-2">
                   <button
-                    disabled={!feedback || isReported}
-                    onClick={() => handleReport(comment.id)}
+                    disabled={comment?.reported!=='no'}
+                    onClick={() => handleReport(comment?._id)}
                     className={`px-3 py-1 rounded text-white text-sm ${
-                      isReported
+                      comment?.reported!=='no'
                         ? 'bg-gray-400 cursor-not-allowed'
                         : 'bg-red-600 hover:bg-red-700'
                     }`}
                   >
-                    {isReported ? 'Reported' : 'Report'}
+                    {comment?.reported!=='no' ? 'Reported' : 'Report'}
                   </button>
                 </td>
               </tr>
@@ -118,7 +102,7 @@ const CommentsPage = () => {
       {modalComment && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white rounded-lg shadow-lg p-6 w-[400px]">
-            <h3 className="text-lg font-bold mb-2">Full Comment</h3>
+            <h3 className="text-lg font-bold mb-2 text-primary">Full Comment</h3>
             <p className="text-gray-700">{modalComment}</p>
             <div className="text-right mt-4">
               <button
