@@ -32,7 +32,7 @@ const ReportedComments = () => {
   //   setReports(updated);
   // };
 
-  const handleDelete = (id) => {
+  const handleDelete = (id,postId) => {
     Swal.fire({
       title: "Are you sure?",
       text: "You won't be able to revert this!",
@@ -51,6 +51,14 @@ const ReportedComments = () => {
         const res = axios.delete(`http://localhost:3000/comments/${id}`);
         console.log(res);
         setReports(reports.filter((post) => post._id !== id));
+        axios.get(`http://localhost:3000/posts/${postId}`).then(res => {
+          const commentCount = parseInt(res?.data?.commentsCount)
+          console.log(commentCount)
+          console.log(postId)
+          axios.put(`http://localhost:3000/posts/commentCount/${postId}`, {
+            commentsCount: commentCount -1,
+        });
+        });
       }
     });
 
@@ -115,7 +123,7 @@ const ReportedComments = () => {
                   <td className="p-3 space-x-1">
                     <button
                       className="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600"
-                      onClick={() => handleDelete(report._id)}
+                      onClick={() => handleDelete(report._id,report?.postId)}
                     >
                       Delete
                     </button>

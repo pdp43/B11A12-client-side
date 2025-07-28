@@ -16,8 +16,7 @@ const AllPosts = () => {
     if (!user) return;
     axios.get(`http://localhost:3000/posts`)
       .then(res => {
-        const matched = res?.data?.filter(para => para.email === user?.email);
-        setPosts(matched)
+        setPosts(res?.data)
       });
 
   }, [user]);

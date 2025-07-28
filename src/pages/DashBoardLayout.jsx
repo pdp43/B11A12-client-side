@@ -1,21 +1,35 @@
-import React, { use, } from 'react';
+import React, { use, useEffect, useState, } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { FaHome, FaRegNewspaper, FaUserCircle, FaUsersCog, FaBullhorn, FaHandsHelping } from 'react-icons/fa';
 import { MdLocalOffer, MdOutlineAddCircle, MdPostAdd, MdReport } from 'react-icons/md';
 import { RiUserSettingsLine } from "react-icons/ri";
 import logo from '/images/logo.png'
 import { AuthContext } from '../provider/AuthProvider';
+import axios from 'axios';
 
 
 
 const DashboardLayout = () => {
 
     const { user } = use(AuthContext);
-    //     const [user,setUser]=useState('')
-    // //     useEffect(() => {
-    // //   // Simulate user auth logic
-    // //   setUser(true); // ✅ only sets once after first render
-    // // }, []);
+    const [role, setRole] = useState('')
+    useEffect(() => {
+        if (!user?.email) return;
+
+        const fetchRole = async () => {
+            try {
+                const res = await axios.get(`http://localhost:3000/users`);
+                const match = res.data.find((param) => param.email === user.email);
+                if (match) {
+                    setRole(match.role);
+                }
+            } catch (error) {
+                console.error("Error fetching role:", error);
+            }
+        };
+
+        fetchRole();
+    }, [user?.email]);
 
     return (
         <div className="drawer lg:drawer-open">
@@ -56,7 +70,7 @@ const DashboardLayout = () => {
                     <Link to='/'><img className='max-w-[75px]' src={logo} alt="" /></Link>
                     <p className='font-bold text-2xl text-primary my-1 lg:my-3'>Welcome , {user?.displayName} <FaHandsHelping className='inline-block ml-2' ></FaHandsHelping> </p>
 
-                    {user && <>
+                    {user && role === 'user' && <>
                         <li>
                             <NavLink to="/dashboard/dashboardHome">
                                 <FaHome className="inline-block mr-2" />
@@ -90,7 +104,7 @@ const DashboardLayout = () => {
 
                     {/* admin link */}
 
-                    {user && <>
+                    {user && role === 'admin' && <>
                         <li>
                             <NavLink to="/dashboard/adminProfile">
 

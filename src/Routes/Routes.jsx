@@ -64,12 +64,10 @@ export const router = createBrowserRouter([
         element : <DashboardLayout></DashboardLayout>,
         children : [
           {
-            index : true,
-            // path : '/dashboard/dashboardHome',
+            path : '/dashboard/dashboardHome',
             element : <DashboardHome></DashboardHome>
           },
           {
-            // index : true,
             path : '/dashboard/addPost',
             element : <AddPost></AddPost>
           },
