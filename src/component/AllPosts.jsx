@@ -1,11 +1,11 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AuthContext } from '../provider/AuthProvider';
 import axios from 'axios';
 import { useNavigate } from 'react-router';
 
 
 const AllPosts = () => {
-    const { user } = useContext(AuthContext);
+    // const { user } = useContext(AuthContext);
   const [sortBy, setSortBy] = useState('time');
   const [page, setPage] = useState(1);
   const [posts, setPosts] = useState([]);
@@ -13,13 +13,12 @@ const AllPosts = () => {
   const postsPerPage = 5;
 
     useEffect(() => {
-    if (!user) return;
     axios.get(`http://localhost:3000/posts`)
       .then(res => {
         setPosts(res?.data)
       });
 
-  }, [user]);
+  }, []);
 
     const sortedPosts = [...posts].sort((a, b) => {
     if (sortBy === 'popularity') {

@@ -28,7 +28,7 @@ const AnnouncementSection = () => {
 
       <ul className="space-y-4">
         {announcements.map((item) => (
-          <li key={item.id} className="border-l-4 border-primary pl-4">
+          <li key={item._id} className="border-l-4 border-primary pl-4">
             <h3 className="font-bold text-lg text-secondary">{item.title}</h3>
             <p className="text-sm text-gray-600">{item.description}</p>
           </li>
