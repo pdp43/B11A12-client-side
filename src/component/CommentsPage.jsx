@@ -18,6 +18,8 @@ const CommentsPage = () => {
   useEffect(() => {
     axios.get(`http://localhost:3000/comments/${postId}`).then(res => setComments(res?.data));
   }, [postId]);
+
+
   const handleReport = async(id) => {
   try {
     const response = await axios.put(`http://localhost:3000/comments/reported/${id}`, {
@@ -31,6 +33,14 @@ const CommentsPage = () => {
     console.error("Error reporting comment:", error);
     toast.error("Failed to report comment.");
   }
+
+   const updated = comments?.map((comment) => {
+      if (comment._id === id) {
+        return { ...comment, reported: 'yes' }; // update reported
+      }
+      return comment;
+    });
+    setComments(updated);
 };
 
   return (

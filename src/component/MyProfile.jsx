@@ -28,7 +28,6 @@ const MyProfile = () => {
   const [recentPosts, setRecentPosts] = useState([]);
 
   useEffect(() => {
-    // You would fetch real post data here
     axios.get(`http://localhost:3000/posts/mypost?email=${user.email}`)
       .then(res => setRecentPosts(res.data));
   }, [user]);
