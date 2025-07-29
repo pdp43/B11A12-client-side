@@ -28,15 +28,15 @@ useEffect(() => {
             setShowMember(false);
             setIsAdmin(true)
           } else {
-            setShowMember(true); // 👈 for normal users
+            setShowMember(true); 
           }
         } else {
-          setShowMember(true); // 👈 fallback, assume normal
+          setShowMember(true); 
         }
       })
       .catch(err => {
         console.error("Failed to fetch users:", err);
-        setShowMember(true); // 👈 safe fallback
+        setShowMember(true); 
       });
 
       axios.get(`http://localhost:3000/announce`)
