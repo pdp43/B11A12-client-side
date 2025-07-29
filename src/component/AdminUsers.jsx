@@ -6,7 +6,7 @@
 //   const [searchTerm, setSearchTerm] = useState("");
 
 //   const fetchUsers = async (search = "") => {
-//     const { data } = await axios.get(`http://localhost:3000/api/users?search=${search}`);
+//     const { data } = await axios.get(`https://b11-a12-server.vercel.app/api/users?search=${search}`);
 //     setUsers(data);
 //   };
 
@@ -93,7 +93,7 @@ const AdminUsers = () => {
   const { user } = use(AuthContext);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/users`)
+    fetch(`https://b11-a12-server.vercel.app/users`)
       .then(res => res.json())
       .then(data => {
         const matched1 = data?.filter(para => para.role === "user");
@@ -129,7 +129,7 @@ const AdminUsers = () => {
           text: "Make Admin is successfull!!",
           icon: "success"
         });
-        const response = axios.put(`http://localhost:3000/users/${id}`, {
+        const response = axios.put(`https://b11-a12-server.vercel.app/users/${id}`, {
           role: "admin"
         });
         console.log(response)

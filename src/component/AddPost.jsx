@@ -17,7 +17,7 @@ const AddPost = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:3000/users`)
+      fetch(`https://b11-a12-server.vercel.app/users`)
         .then(res => res.json())
         .then(data => {
           const matched = data?.find(para => para.email === user.email);
@@ -33,7 +33,7 @@ const AddPost = () => {
           }
         })
 
-      axios.get('http://localhost:3000/tags') // 
+      axios.get('https://b11-a12-server.vercel.app/tags') // 
         .then((res) => {
           const tagsOptions = res?.data?.map(tag => ({
             value: tag.name,
@@ -51,7 +51,7 @@ const AddPost = () => {
     const title = form.title.value;
     const description = form.description.value;
     const selectedTag = form.selectedTag.value;
-    await fetch("http://localhost:3000/posts", {
+    await fetch("https://b11-a12-server.vercel.app/posts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -69,7 +69,7 @@ const AddPost = () => {
         downVotedBy: [],
       }),
     });
-    axios.put(`http://localhost:3000/users/postCount/${user.email}`, {
+    axios.put(`https://b11-a12-server.vercel.app/users/postCount/${user.email}`, {
       postCount: postCount + 1,
     });
     toast.success("Post added successfully!");

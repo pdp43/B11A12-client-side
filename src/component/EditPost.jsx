@@ -19,9 +19,9 @@ const EditPost = () => {
 
     useEffect(() => {
         if (user?.email) {
-            axios.get(`http://localhost:3000/posts/${postId}`)
+            axios.get(`https://b11-a12-server.vercel.app/posts/${postId}`)
                 .then(res => setPost(res.data))
-            axios.get('http://localhost:3000/tags') // 
+            axios.get('https://b11-a12-server.vercel.app/tags') // 
                 .then((res) => {
                     const tagsOptions = res?.data?.map(tag => ({
                         value: tag.name,
@@ -42,7 +42,7 @@ const EditPost = () => {
             description: description,
             selectedTag: selectedTag,
         };
-        await axios.patch(`http://localhost:3000/posts/update/${postId}`, updatedPost);
+        await axios.patch(`https://b11-a12-server.vercel.app/posts/update/${postId}`, updatedPost);
         toast.success("Post Edit successfully!");
         navigate('/dashboard/myPost');
         form.reset();

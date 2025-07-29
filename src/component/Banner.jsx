@@ -9,7 +9,7 @@ const Banner = () => {
   const [post, setPost] = useState([]);
   const [results, setresults] = useState([]);
    useEffect(() => {
-    fetch('http://localhost:3000/posts')
+    fetch('https://b11-a12-server.vercel.app/posts')
       .then(res => res.json())
       .then(data => setPost(data || []));
   }, []);

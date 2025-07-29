@@ -10,7 +10,7 @@ const AllPosts = () => {
   const postsPerPage = 5;
 
   useEffect(() => {
-    axios.get(`http://localhost:3000/posts`)
+    axios.get(`https://b11-a12-server.vercel.app/posts`)
       .then(res => {
         setPosts(res?.data);
       });

@@ -18,8 +18,8 @@ const PostDetails = () => {
 
     // Fetch post + comments
     useEffect(() => {
-        axios.get(`http://localhost:3000/posts/${postId}`).then(res => setPost(res?.data));
-        axios.get(`http://localhost:3000/comments/${postId}`).then(res => setComments(res?.data));
+        axios.get(`https://b11-a12-server.vercel.app/posts/${postId}`).then(res => setPost(res?.data));
+        axios.get(`https://b11-a12-server.vercel.app/comments/${postId}`).then(res => setComments(res?.data));
 
     }, [postId]);
 
@@ -46,7 +46,7 @@ const PostDetails = () => {
             setPost(updatedPost);
             setHasVoted(true)
             toast.success('liked added succesfully!!')
-            await axios.put(`http://localhost:3000/posts/vote/${postId}`, {
+            await axios.put(`https://b11-a12-server.vercel.app/posts/vote/${postId}`, {
                 email: user.email,
                 type: type, // "up" or "down"
             });
@@ -64,7 +64,7 @@ const PostDetails = () => {
             setPost(updatedPost);
             setHasdVoted(true)
             toast.success('Disliked added succesfully!!')
-           await axios.put(`http://localhost:3000/posts/vote/${postId}`, {
+           await axios.put(`https://b11-a12-server.vercel.app/posts/vote/${postId}`, {
                 email: user.email,
                 type: type, // "up" or "down"
             });
@@ -89,12 +89,12 @@ const PostDetails = () => {
             reported: 'no',
         };
         const commentCount = parseInt(post?.commentsCount)
-        axios.put(`http://localhost:3000/posts/commentCount/${post?._id}`, {
+        axios.put(`https://b11-a12-server.vercel.app/posts/commentCount/${post?._id}`, {
             commentsCount: commentCount + 1,
         });
 
         try {
-            const res = await axios.post(`http://localhost:3000/comments`, commentData);
+            const res = await axios.post(`https://b11-a12-server.vercel.app/comments`, commentData);
             if (res.data.insertedId) {
                 toast.success("Comment Added successfully!");
                 setComments([...comments, commentData]);

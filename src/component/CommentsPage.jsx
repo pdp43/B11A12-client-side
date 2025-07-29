@@ -16,13 +16,13 @@ const CommentsPage = () => {
   
 
   useEffect(() => {
-    axios.get(`http://localhost:3000/comments/${postId}`).then(res => setComments(res?.data));
+    axios.get(`https://b11-a12-server.vercel.app/comments/${postId}`).then(res => setComments(res?.data));
   }, [postId]);
 
 
   const handleReport = async(id) => {
   try {
-    const response = await axios.put(`http://localhost:3000/comments/reported/${id}`, {
+    const response = await axios.put(`https://b11-a12-server.vercel.app/comments/reported/${id}`, {
       reported: "yes",
     });
 

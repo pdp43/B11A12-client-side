@@ -18,7 +18,7 @@ const DashboardLayout = () => {
 
         const fetchRole = async () => {
             try {
-                const res = await axios.get(`http://localhost:3000/users`);
+                const res = await axios.get(`https://b11-a12-server.vercel.app/users`);
                 const match = res.data.find((param) => param.email === user.email);
                 if (match) {
                     setRole(match.role);

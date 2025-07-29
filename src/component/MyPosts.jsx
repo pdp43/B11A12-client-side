@@ -13,7 +13,7 @@ const MyPosts = () => {
   //const userEmail = "user@example.com"; // Replace with actual logged-in user's email
 
   useEffect(() => {
-        fetch(`http://localhost:3000/posts`)
+        fetch(`https://b11-a12-server.vercel.app/posts`)
       .then(res => res.json())
       .then(data => {
         const matched = data?.filter(para => para.email === user.email);
@@ -37,7 +37,7 @@ const MyPosts = () => {
       text: "Your post has been deleted.",
       icon: "success"
     });
-    const res =  axios.delete(`http://localhost:3000/posts/${id}`);
+    const res =  axios.delete(`https://b11-a12-server.vercel.app/posts/${id}`);
     console.log(res);
      setMyPosts(myPosts.filter((post) => post._id !== id));
   }

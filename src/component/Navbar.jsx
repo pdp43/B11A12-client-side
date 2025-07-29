@@ -19,7 +19,7 @@ const Navbar = () => {
   const navigate = useNavigate();
 useEffect(() => {
   if (user?.email) {
-    fetch(`http://localhost:3000/users`)
+    fetch(`https://b11-a12-server.vercel.app/users`)
       .then(res => res.json())
       .then(data => {
         const matched = data.find(para => para.email === user.email);
@@ -39,7 +39,7 @@ useEffect(() => {
         setShowMember(true); 
       });
 
-      axios.get(`http://localhost:3000/announce`)
+      axios.get(`https://b11-a12-server.vercel.app/announce`)
       .then(res => {
         setAnnouncementCount(res?.data?.length)
       });

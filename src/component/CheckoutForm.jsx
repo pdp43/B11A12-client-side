@@ -13,7 +13,7 @@ export const CheckoutForm = ({ onPaymentSuccess }) => {
   useEffect(() => {
     
     axios
-      .post("http://localhost:3000/create-payment-intent", {
+      .post("https://b11-a12-server.vercel.app/create-payment-intent", {
         amount: 300 * 100, // 
         currency: "usd",
       })

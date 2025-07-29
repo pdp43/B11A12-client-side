@@ -17,7 +17,7 @@ const DashboardHome = () => {
   useEffect(() => {
     if (!user) return;
 
-        fetch(`http://localhost:3000/users`)
+        fetch(`https://b11-a12-server.vercel.app/users`)
       .then(res => res.json())
       .then(data => {
         const matched = data?.find(para => para.email === user?.email);
@@ -25,7 +25,7 @@ const DashboardHome = () => {
         setIsGoldMember(true)
         }
       })
-    fetch(`http://localhost:3000/posts`)
+    fetch(`https://b11-a12-server.vercel.app/posts`)
       .then(res => res.json())
       .then(data => {
         const matched = data?.filter(para => para.email === user?.email);
@@ -33,7 +33,7 @@ const DashboardHome = () => {
       })
 
     // Get number of comments
-    axios.get(`http://localhost:3000/comments`)
+    axios.get(`https://b11-a12-server.vercel.app/comments`)
       .then(res => {
         const matched = res?.data?.filter(para => para.email === user?.email);
         setCommentCount(matched.length)

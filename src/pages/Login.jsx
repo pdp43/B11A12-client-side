@@ -33,7 +33,7 @@ const Login = () => {
     signInWithGoogle()
     .then((result) => {
         console.log(result)
-        fetch("http://localhost:3000/users", {
+        fetch("https://b11-a12-server.vercel.app/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

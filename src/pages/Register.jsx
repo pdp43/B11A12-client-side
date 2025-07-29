@@ -22,7 +22,7 @@ const Register = () => {
   const handleGoogleLogin = () => {
     signInWithGoogle()
       .then((result) => { 
-        fetch("http://localhost:3000/users", {
+        fetch("https://b11-a12-server.vercel.app/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -110,7 +110,7 @@ const Register = () => {
       setUser({ ...user, displayName: name, photoURL });
 
       // Save user to DB
-      await fetch("http://localhost:3000/users", {
+      await fetch("https://b11-a12-server.vercel.app/users", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

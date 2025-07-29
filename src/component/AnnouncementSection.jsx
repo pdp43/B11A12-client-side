@@ -7,7 +7,7 @@ const AnnouncementSection = () => {
   const [announcements, setAnnouncements] = useState([]);
 
   useEffect(() => {
-        axios.get(`http://localhost:3000/announce`)
+        axios.get(`https://b11-a12-server.vercel.app/announce`)
       .then(res => {
         setAnnouncements(res?.data)
       });

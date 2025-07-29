@@ -12,23 +12,23 @@ const AdminProfile = () => {
 
   const { user } = use(AuthContext);
   useEffect(() => {
-    fetch(`http://localhost:3000/users`)
+    fetch(`https://b11-a12-server.vercel.app/users`)
       .then(res => res.json())
       .then(data => {
         const matched = data?.filter(para => para.role === 'user');
         setUserInfo(matched.length)
       })
-    fetch(`http://localhost:3000/posts`)
+    fetch(`https://b11-a12-server.vercel.app/posts`)
       .then(res => res.json())
       .then(data => {
         setPostsInfo(data?.length)
       })
-    fetch(`http://localhost:3000/comments`)
+    fetch(`https://b11-a12-server.vercel.app/comments`)
       .then(res => res.json())
       .then(data => {
         setCommnetsInfo(data?.length)
       })
-    fetch(`http://localhost:3000/tags`)
+    fetch(`https://b11-a12-server.vercel.app/tags`)
       .then(res => res.json())
       .then(data => {
         setTags(data)
@@ -49,7 +49,7 @@ const AdminProfile = () => {
     const tagData = {
       name: newTag,
     };
-    const response = axios.post("http://localhost:3000/tags", tagData);
+    const response = axios.post("https://b11-a12-server.vercel.app/tags", tagData);
     console.log(response?.data)
     
 

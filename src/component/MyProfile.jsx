@@ -16,7 +16,7 @@ const MyProfile = () => {
 
   const { user } = use(AuthContext);
   useEffect(() => {
-    fetch(`http://localhost:3000/users`)
+    fetch(`https://b11-a12-server.vercel.app/users`)
       .then(res => res.json())
       .then(data => {
         const matched = data?.find(para => para.email === user?.email);
@@ -28,7 +28,7 @@ const MyProfile = () => {
   const [recentPosts, setRecentPosts] = useState([]);
 
   useEffect(() => {
-    axios.get(`http://localhost:3000/posts/mypost?email=${user.email}`)
+    axios.get(`https://b11-a12-server.vercel.app/posts/mypost?email=${user.email}`)
       .then(res => setRecentPosts(res.data));
   }, [user]);
 

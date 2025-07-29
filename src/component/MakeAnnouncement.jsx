@@ -13,7 +13,7 @@ const MakeAnnouncement = () => {
     const form = e.target;
     const title = form.title.value;
     const description = form.description.value;
-     await fetch("http://localhost:3000/announce", {
+     await fetch("https://b11-a12-server.vercel.app/announce", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

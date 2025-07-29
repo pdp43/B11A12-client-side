@@ -24,7 +24,7 @@ const Payment = () => {
 
   useEffect(() => {
     if (user?.email) {
-      fetch(`http://localhost:3000/users`)
+      fetch(`https://b11-a12-server.vercel.app/users`)
         .then(res => res.json())
         .then(data => {
           const matched = data?.find(para => para.email === user.email);
@@ -47,7 +47,7 @@ const Payment = () => {
   const handlePaymentSuccess = () => {
     // setPaymentSuccess(true);
     setIsMember(true);
-     axios.put(`http://localhost:3000/users/membership/${user.email}`, {
+     axios.put(`https://b11-a12-server.vercel.app/users/membership/${user.email}`, {
   membership: "yes",
 });
     setModalIsOpen(false);

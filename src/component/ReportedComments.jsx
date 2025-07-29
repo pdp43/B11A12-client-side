@@ -12,7 +12,7 @@ const ReportedComments = () => {
 
 
   useEffect(() => {
-    axios.get("http://localhost:3000/comments")
+    axios.get("https://b11-a12-server.vercel.app/comments")
       .then(res => {
         const matched = res?.data?.filter((param) => param.reported === 'yes')
         setReports(matched)
@@ -25,7 +25,7 @@ const ReportedComments = () => {
   const currentReports = reports?.slice(startIndex, startIndex + reportsPerPage);
 
   // const handleDelate = async (id) => {
-  //   const response = await axios.delete(`http://localhost:3000/comments/${id}`);
+  //   const response = await axios.delete(`https://b11-a12-server.vercel.app/comments/${id}`);
   //   console.log("Delete response:", response.data);
   //   toast.success("comment Deleted Successfully!!")
   //   const updated = reports.filter((param) => param._id !== id)
@@ -48,14 +48,14 @@ const ReportedComments = () => {
           text: "This Comment has been deleted.",
           icon: "success"
         });
-        const res = axios.delete(`http://localhost:3000/comments/${id}`);
+        const res = axios.delete(`https://b11-a12-server.vercel.app/comments/${id}`);
         console.log(res);
         setReports(reports.filter((post) => post._id !== id));
-        axios.get(`http://localhost:3000/posts/${postId}`).then(res => {
+        axios.get(`https://b11-a12-server.vercel.app/posts/${postId}`).then(res => {
           const commentCount = parseInt(res?.data?.commentsCount)
           console.log(commentCount)
           console.log(postId)
-          axios.put(`http://localhost:3000/posts/commentCount/${postId}`, {
+          axios.put(`https://b11-a12-server.vercel.app/posts/commentCount/${postId}`, {
             commentsCount: commentCount -1,
         });
         });
@@ -66,7 +66,7 @@ const ReportedComments = () => {
 
   const handleReport = async (id) => {
     try {
-      const response = await axios.put(`http://localhost:3000/comments/warned/${id}`, {
+      const response = await axios.put(`https://b11-a12-server.vercel.app/comments/warned/${id}`, {
         warning: "yes",
       });
 

@@ -10,7 +10,7 @@ const TagsSection = () => {
   const { data: tags = [] } = useQuery({
     queryKey: ['tags'],
     queryFn: async () => {
-      const res = await fetch('http://localhost:3000/tags');
+      const res = await fetch('https://b11-a12-server.vercel.app/tags');
       return res.json();
     },
   });
@@ -18,7 +18,7 @@ const TagsSection = () => {
   // Fetch posts when a tag is clicked
   useEffect(() => {
     if (selectedTag) {
-      fetch(`http://localhost:3000/posts`)
+      fetch(`https://b11-a12-server.vercel.app/posts`)
         .then((res) => res.json())
         .then((data) => {
           const match = data?.filter((param) => param.selectedTag === selectedTag)
