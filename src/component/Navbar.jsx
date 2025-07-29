@@ -14,6 +14,8 @@ const Navbar = () => {
   const [dropdown, setDropdown] = useState(false);
   const [announcementCount, setAnnouncementCount] = useState();
   const [showMember, setShowMember] = useState();
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [from, setFrom] = useState('');
   const navigate = useNavigate();
 useEffect(() => {
   if (user?.email) {
@@ -24,6 +26,7 @@ useEffect(() => {
         if (matched) {
           if (matched.role === 'admin') {
             setShowMember(false);
+            setIsAdmin(true)
           } else {
             setShowMember(true); // 👈 for normal users
           }
@@ -41,8 +44,15 @@ useEffect(() => {
         setAnnouncementCount(res?.data?.length)
       });
 
+      if(isAdmin){
+        setFrom("/dashboard/adminProfile")
+      }
+      else{
+        setFrom("/dashboard/dashboardHome")
+      }
+
   }
-}, [user]);
+}, [user,isAdmin]);
 
     const handleLogout = () => {
       logOut()
@@ -103,7 +113,7 @@ useEffect(() => {
             {dropdown && (
               <div className="absolute right-0 mt-2 w-40 bg-white border shadow rounded">
                 <div className="px-4 py-2 text-primary text-sm border-b">{user.displayName}</div>
-                <button onClick={() => { setDropdown(false); navigate("/dashboard"); }} className="w-full text-primary text-left px-4 py-2 hover:bg-gray-100">
+                <button onClick={() => { setDropdown(false); navigate(from); }} className="w-full text-primary text-left px-4 py-2 hover:bg-gray-100">
                   Dashboard
                 </button>
                 <button onClick={handleLogout} className="w-full text-left px-4 py-2 hover:bg-gray-100 text-red-700 flex flex-row">

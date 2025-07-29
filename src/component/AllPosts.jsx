@@ -53,6 +53,9 @@ const AllPosts = () => {
         </div>
 
         <div className="space-y-6">
+          {
+            paginatedPosts.length===0 && <div className="text-red-600 flex justify-center">**No post avilable**</div>
+          }
           {paginatedPosts.map(post => (
             <div key={post._id} className="p-4 border shadow-sm bg-white rounded-2xl">
               <div className="flex items-center gap-3">
@@ -72,7 +75,7 @@ const AllPosts = () => {
               <p className="text-sm text-gray-600">{post.description}</p>
               <p className="text-sm text-blue-600">#{post.selectedTag}</p>
               <div className="flex justify-between mt-3 text-sm text-gray-700">
-                <span>👍 {post.upVote} | 👎 {post.downVote}</span>
+                <span className='hover:cursor-pointer' onClick={() => handleReadmore(post._id)}>👍 {post.upVote} | 👎 {post.downVote}</span>
                 <span>Total Votes: {post.upVote - post.downVote}</span>
                 <span>💬 {post.commentsCount}</span>
                 <button onClick={() => handleReadmore(post._id)} className='btn btn-md bg-blue-600 text-white'>Read Comments</button>

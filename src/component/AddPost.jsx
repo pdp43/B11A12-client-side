@@ -64,7 +64,9 @@ const AddPost = () => {
         upVote: 0,
         downVote: 0,
         commentsCount: 0,
-        createdAt: new Date().toISOString()
+        createdAt: new Date().toISOString(),
+        upVotedBy: [], 
+        downVotedBy: [],
       }),
     });
     axios.put(`http://localhost:3000/users/postCount/${user.email}`, {

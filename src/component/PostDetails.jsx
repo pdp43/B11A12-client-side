@@ -3,6 +3,8 @@ import axios from 'axios';
 import { toast } from 'react-toastify';
 import { AuthContext } from '../provider/AuthProvider';
 import { useParams } from 'react-router';
+import { FaThumbsUp, FaThumbsDown } from 'react-icons/fa';
+
 
 const PostDetails = () => {
     const { postId } = useParams();
@@ -10,13 +12,67 @@ const PostDetails = () => {
     const [post, setPost] = useState(null);
     const [comments, setComments] = useState([]);
     const [newComment, setNewComment] = useState('');
+    const [hasVoted, setHasVoted] = useState(false);
+    const [hasdVoted, setHasdVoted] = useState(false);
+
 
     // Fetch post + comments
     useEffect(() => {
         axios.get(`http://localhost:3000/posts/${postId}`).then(res => setPost(res?.data));
         axios.get(`http://localhost:3000/comments/${postId}`).then(res => setComments(res?.data));
-       
+
     }, [postId]);
+
+  useEffect(()=>{
+      const hVoted =
+        post?.upVotedBy?.includes(user.email) 
+        if(hVoted){
+            setHasVoted(true)
+        }
+      const hdVoted =
+         post?.downVotedBy?.includes(user.email);
+        if(hdVoted){
+            setHasdVoted(true)
+        }
+  },[post?.upVotedBy,post?.downVotedBy,user.email])
+
+
+    const handleUpVote = async (type) => {
+        try {
+            const updatedPost = {
+                ...post,
+                upVote: post.upVote + 1
+            };
+            setPost(updatedPost);
+            setHasVoted(true)
+            toast.success('liked added succesfully!!')
+            await axios.put(`http://localhost:3000/posts/vote/${postId}`, {
+                email: user.email,
+                type: type, // "up" or "down"
+            });
+        } catch (error) {
+            toast.error('Failed to upvote', error);
+        }
+    };
+
+    const handleDownVote = async (type) => {
+        try {
+            const updatedPost = {
+                ...post,
+                downVote: post.downVote + 1
+            };
+            setPost(updatedPost);
+            setHasdVoted(true)
+            toast.success('Disliked added succesfully!!')
+           await axios.put(`http://localhost:3000/posts/vote/${postId}`, {
+                email: user.email,
+                type: type, // "up" or "down"
+            });
+        } catch (error) {
+            toast.error('Failed to downvote', error);
+        }
+    };
+
 
     const handleAddComment = async (e) => {
         e.preventDefault();
@@ -30,9 +86,9 @@ const PostDetails = () => {
             text: newComment.trim(),
             createdAt: new Date().toISOString(),
             warning: 'no',
-            reported:'no',
+            reported: 'no',
         };
-         const commentCount = parseInt(post?.commentsCount)
+        const commentCount = parseInt(post?.commentsCount)
         axios.put(`http://localhost:3000/posts/commentCount/${post?._id}`, {
             commentsCount: commentCount + 1,
         });
@@ -67,6 +123,16 @@ const PostDetails = () => {
 
                 <p className="text-gray-700">{post.description}</p>
                 <div className="text-sm text-blue-600">Tag: #{post.selectedTag}</div>
+
+                <div className="flex gap-4 items-center text-sm text-gray-600">
+                    <button disabled={hasVoted} onClick={() => handleUpVote('up')} className="flex items-center gap-1 px-3 py-1 bg-green-200 hover:bg-green-300 text-green-800 rounded-full">
+                        <FaThumbsUp /> {post.upVote}
+                    </button>
+                    <button disabled={hasdVoted} onClick={() => handleDownVote('down')} className="flex items-center gap-1 px-3 py-1 bg-red-200 hover:bg-red-300 text-red-800 rounded-full">
+                        <FaThumbsDown /> {post.downVote}
+                    </button>
+                </div>
+
 
                 <hr />
 
