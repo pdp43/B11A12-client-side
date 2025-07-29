@@ -2,7 +2,7 @@
 
 A modern, real-time developer forum platform built with the MERN stack. Users can share knowledge, post questions, comment, and upvote ideas. Admins can manage users and reported content. Premium users can unlock advanced features.
 
-🌐 Live Site: [https://pulse-forum-demo.web.app](https://pulse-forum-demo.web.app)
+🌐 Live Site: [https://dapper-pithivier-0ba957.netlify.app/](https://dapper-pithivier-0ba957.netlify.app/)
 
 ---
 
