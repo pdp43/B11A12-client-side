@@ -1,12 +1,47 @@
-# React + Vite
+# 🧠 Pulse Forum
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, real-time developer forum platform built with the MERN stack. Users can share knowledge, post questions, comment, and upvote ideas. Admins can manage users and reported content. Premium users can unlock advanced features.
 
-Currently, two official plugins are available:
+🌐 Live Site: [https://pulse-forum-demo.web.app](https://pulse-forum-demo.web.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## 🚀 Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 👤 User System
+- Firebase Authentication (Email + Photo)
+- Role-based Access: User / Admin
+- Profile image shown on posts/comments
+
+### 📝 Post System
+- Create posts with title, description, and tags
+- Limit: 5 posts for normal users
+- Upvote / Downvote
+- Tag-based filtering and search
+
+### 💬 Comments
+- Comment on posts
+- Report or give feedback
+- Admin can delete reported comments
+- Comments show commenter photo & name
+
+### 🏆 Membership
+- Stripe Payment Integration
+- Premium members can post unlimited content
+
+### 🧑‍💻 Admin Dashboard
+- Manage users and roles
+- Promote users to admin
+- View reported comments
+- Search users by name
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** React, React Router, Tailwind CSS, React Query, Firebase Auth
+- **Backend:** Node.js, Express.js, MongoDB (native driver)
+- **Other:** Stripe for payments, imgbb for image hosting
+
+---
+
