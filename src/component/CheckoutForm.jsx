@@ -1,4 +1,4 @@
-// CheckoutForm.jsx
+
 import { CardElement, useElements, useStripe } from "@stripe/react-stripe-js";
 import { useState, useEffect } from "react";
 import axios from "axios";
@@ -11,10 +11,10 @@ export const CheckoutForm = ({ onPaymentSuccess }) => {
   const [processing, setProcessing] = useState(false);
 
   useEffect(() => {
-    // Call backend to create a payment intent
+    
     axios
       .post("http://localhost:3000/create-payment-intent", {
-        amount: 300 * 100, // $3.00 in cents
+        amount: 300 * 100, // 
         currency: "usd",
       })
       .then((res) => setClientSecret(res.data.clientSecret))
