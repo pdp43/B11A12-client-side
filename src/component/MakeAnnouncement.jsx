@@ -27,7 +27,7 @@ const MakeAnnouncement = () => {
       });
       toast.success("Announcement added successfully!");
       navigate('/dashboard/adminProfile');
-      //form.reset();  
+       
   };
 
   return (
