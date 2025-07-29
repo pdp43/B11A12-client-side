@@ -61,7 +61,7 @@ export const router = createBrowserRouter([
       {
         path : '/dashboard',
         hydrateFallbackElement:<Loading></Loading>,
-        element : <DashboardLayout></DashboardLayout>,
+        element : <PrivateRoute><DashboardLayout></DashboardLayout></PrivateRoute>,
         children : [
           {
             path : '/dashboard/dashboardHome',

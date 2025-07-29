@@ -10,7 +10,7 @@ const DashboardHome = () => {
   const [postCount, setPostCount] = useState(0);
   const [commentCount, setCommentCount] = useState(0);
   const [isGoldMember, setIsGoldMember] = useState(false);
-//   const [lastActivity, setLastActivity] = useState(null);
+
 
   const navigate = useNavigate();
 
