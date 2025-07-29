@@ -42,7 +42,7 @@ const AdminProfile = () => {
 
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28'];
 
-  // Tag state
+  
   const [newTag, setNewTag] = useState('');
   const handleAddTag = (e) => {
     e.preventDefault();
