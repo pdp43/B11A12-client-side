@@ -113,14 +113,6 @@ const AdminUsers = () => {
 
   };
 
-  // const makeAdmin = async (id) => {
-  //   const response = await axios.put(`http://localhost:3000/users/${id}`, {
-  //     role: "admin"
-  //   });
-  //   console.log(response)
-  //   setUsers(users.filter((user) => user._id !== id));
-  // };
-
   const makeAdmin =  (id) => {
     Swal.fire({
       title: "Are you sure?",
